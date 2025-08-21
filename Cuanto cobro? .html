@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramienta S28 - Calculadora de Tarifa Freelance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .animate-pop-in {
+            animation: pop-in 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-6 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="p-6 md:p-8">
+            <!-- Encabezado del Documento -->
+            <div class="mb-8">
+                <p class="text-sm font-semibold text-indigo-600">Módulo 4: Estrategias Avanzadas y Aplicación Práctica</p>
+                <h1 class="text-3xl font-bold text-gray-900 mt-1">Semana 28: Herramienta para Resolución de Problemas</h1>
+                <h2 class="text-xl font-semibold text-gray-700 mt-2">Calculadora de Tarifa para Freelancers</h2>
+            </div>
+            
+            <!-- Descripción de la Herramienta -->
+            <div class="space-y-4 text-gray-600 mb-8">
+                <p><strong class="text-gray-800">Problema a resolver:</strong> "¿Cuánto debo cobrar por mis servicios? ¿Cómo calculo una tarifa por hora que sea rentable y cubra todos mis gastos y mi sueldo deseado?"</p>
+                <p><strong class="text-gray-800">Herramienta propuesta:</strong> Una calculadora interactiva que te ayuda a determinar tu tarifa por hora mínima viable y a estimar precios por proyecto, basándose en tus costos, metas de ingresos y tiempo facturable.</p>
+                <p><strong class="text-gray-800">Beneficio:</strong> Esta herramienta elimina las conjeturas al poner precio a tu trabajo. Te proporciona una base financiera sólida para tus propuestas y te ayuda a asegurar que tu negocio freelance sea sostenible y rentable desde el principio.</p>
+            </div>
+
+            <!-- Guía de Uso -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Guía de Uso (Paso a Paso)</h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-600">
+                    <li>
+                        <strong>Completa tus "Metas y Costos Mensuales":</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li><strong class="text-gray-700">Sueldo Deseado (Neto):</strong> ¿Cuánto dinero quieres que te quede para tus gastos personales cada mes, después de cubrir todo lo demás?</li>
+                            <li><strong class="text-gray-700">Costos Fijos del Negocio:</strong> Suma todos tus gastos mensuales de negocio (software, internet, contabilidad, etc.).</li>
+                             <li><strong class="text-gray-700">Impuestos y Ahorro (%):</strong> Un porcentaje crucial para cubrir impuestos, ahorros, fondo de retiro, etc. Un 30% es un buen punto de partida en México.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Define tus "Horas de Trabajo":</strong>
+                         <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li><strong class="text-gray-700">Horas Facturables por Semana:</strong> Sé realista. De una semana de 40 horas, no todas son facturables (usas tiempo en ventas, administración, etc.). Unas 20-25 horas es un estándar común.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Analiza los "Resultados Calculados":</strong> La herramienta te mostrará automáticamente tu tarifa por hora mínima y te ayudará a estimar precios por proyecto.</li>
+                </ol>
+            </div>
+
+            <!-- Calculadora Interactiva -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Columna de Entradas -->
+                <div class="bg-white p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-3">1. Tus Datos</h3>
+                    <div class="space-y-4">
+                        <p class="font-semibold text-indigo-700">Metas y Costos Mensuales</p>
+                        <div>
+                            <label for="sueldo" class="block text-sm font-medium text-gray-700">Tu Sueldo Deseado (Neto) (MXN)</label>
+                            <input type="number" id="sueldo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Ej: 30000">
+                        </div>
+                        <div>
+                            <label for="costos" class="block text-sm font-medium text-gray-700">Costos Fijos del Negocio (MXN)</label>
+                            <input type="number" id="costos" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Ej: 5000">
+                        </div>
+                        <div>
+                            <label for="impuestos" class="block text-sm font-medium text-gray-700">Impuestos y Ahorro (%)</label>
+                            <input type="number" id="impuestos" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Ej: 30">
+                        </div>
+                        <p class="font-semibold text-indigo-700 pt-2 border-t">Horas de Trabajo</p>
+                        <div>
+                            <label for="horas" class="block text-sm font-medium text-gray-700">Horas Facturables por Semana</label>
+                            <input type="number" id="horas" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" placeholder="Ej: 25">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de Resultados -->
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-3">2. Resultados Calculados</h3>
+                    <div id="results" class="space-y-5">
+                        <div class="text-center text-gray-500 pt-10">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 0v6m0-6l-6 6m-3.483 5.482A10.003 10.003 0 0012 21a10.003 10.003 0 008.517-4.518M12 3a10.003 10.003 0 00-8.517 4.518" />
+                            </svg>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">Resultados</h3>
+                            <p class="mt-1 text-sm text-gray-500">Ingresa tus datos para calcular.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recomendaciones -->
+            <div class="mt-8 p-6 bg-indigo-50 text-indigo-800 rounded-lg border border-indigo-200">
+                 <h3 class="font-bold text-indigo-900 mb-2">Recomendaciones</h3>
+                <ul class="list-disc list-inside space-y-2 text-sm">
+                    <li><strong>Este es tu punto de partida:</strong> La tarifa por hora calculada es tu **mínimo viable** para ser rentable. No deberías cobrar menos que esto.</li>
+                    <li><strong>Investiga el Mercado:</strong> Compara tu tarifa calculada con lo que otros freelancers con experiencia similar están cobrando en tu nicho. Si tu tarifa es mucho más baja, ¡tienes margen para subirla!</li>
+                    <li><strong>Piensa en Valor, no solo en Horas:</strong> Para precios por proyecto, usa tu tarifa por hora como base, pero siempre considera el **valor y el impacto** que tu trabajo generará para el cliente. Si un proyecto de 10 horas generará miles de dólares para tu cliente, puedes cobrar más que simplemente (10 * tu tarifa por hora).</li>
+                    <li><strong>Ajusta con el Tiempo:</strong> Revisa esta calculadora cada 6-12 meses para ajustar tus tarifas a medida que ganas más experiencia y tus costos cambian.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sueldoInput = document.getElementById('sueldo');
+        const costosInput = document.getElementById('costos');
+        const impuestosInput = document.getElementById('impuestos');
+        const horasInput = document.getElementById('horas');
+        const resultsDiv = document.getElementById('results');
+
+        function calculateAndDisplay() {
+            const sueldo = parseFloat(sueldoInput.value) || 0;
+            const costos = parseFloat(costosInput.value) || 0;
+            const impuestos = parseFloat(impuestosInput.value) || 0;
+            const horas = parseFloat(horasInput.value) || 0;
+
+            if (!sueldo || !costos || !impuestos || !horas) {
+                resultsDiv.innerHTML = `<div class="text-center text-gray-500 pt-10">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 0v6m0-6l-6 6m-3.483 5.482A10.003 10.003 0 0012 21a10.003 10.003 0 008.517-4.518M12 3a10.003 10.003 0 00-8.517 4.518" /></svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">Resultados</h3>
+                    <p class="mt-1 text-sm text-gray-500">Completa todos los campos para calcular.</p>
+                </div>`;
+                return;
+            }
+
+            const gastosNetos = sueldo + costos;
+            const ingresoBruto = gastosNetos / (1 - (impuestos / 100));
+            const horasMensuales = horas * 4.33; // Promedio de semanas en un mes
+            const tarifaHora = horasMensuales > 0 ? ingresoBruto / horasMensuales : 0;
+
+            const proyecto10h = tarifaHora * 10;
+            const proyecto20h = tarifaHora * 20;
+
+            resultsDiv.innerHTML = `
+                <div class="animate-pop-in">
+                    <p class="text-sm text-gray-500">Necesitas generar (Bruto) al mes</p>
+                    <p class="text-2xl font-bold text-gray-900">$${ingresoBruto.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN</p>
+                </div>
+                <div class="animate-pop-in bg-indigo-100 p-4 rounded-lg" style="animation-delay: 0.1s;">
+                    <p class="text-sm text-indigo-700">Tu Tarifa por Hora Mínima Viable</p>
+                    <p class="text-3xl font-extrabold text-indigo-800">$${tarifaHora.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN</p>
+                </div>
+                <div class="animate-pop-in" style="animation-delay: 0.2s;">
+                    <p class="text-sm text-gray-500">Estimación de Precio por Proyecto</p>
+                    <div class="mt-2 text-left space-y-1">
+                        <p class="text-lg font-semibold text-gray-800">· Proyecto Pequeño (10h): <span class="font-bold">$${proyecto10h.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span></p>
+                        <p class="text-lg font-semibold text-gray-800">· Proyecto Mediano (20h): <span class="font-bold">$${proyecto20h.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</span></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        const inputs = [sueldoInput, costosInput, impuestosInput, horasInput];
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateAndDisplay);
+        });
+    </script>
+</body>
+</html>
